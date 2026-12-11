@@ -1,0 +1,62 @@
+[
+  {
+    "name": "key-order",
+    "raw": "{\"b\":1,\"a\":\"x\"}",
+    "want": "{\"a\":\"x\",\"b\":1}"
+  },
+  {
+    "name": "amount-decimal",
+    "raw": "{\"amount\":10000.0}",
+    "want": "{\"amount\":10000}"
+  },
+  {
+    "name": "amount-exponent",
+    "raw": "{\"amount\":1e4}",
+    "want": "{\"amount\":10000}"
+  },
+  {
+    "name": "amount-trailing-zero",
+    "raw": "{\"amount\":10000.50}",
+    "want": "{\"amount\":10000.5}"
+  },
+  {
+    "name": "negative-zero",
+    "raw": "{\"amount\":-0}",
+    "want": "{\"amount\":0}"
+  },
+  {
+    "name": "scientific",
+    "raw": "{\"n\":1e21}",
+    "want": "{\"n\":1e+21}"
+  },
+  {
+    "name": "unicode-text",
+    "raw": "{\"memo\":\"café <&> \\\"quote\\\"\"}",
+    "want": "{\"memo\":\"café <&> \\\"quote\\\"\"}"
+  },
+  {
+    "name": "line-separator",
+    "raw": "{\"memo\":\"  \"}",
+    "want": "{\"memo\":\"  \"}"
+  },
+  {
+    "name": "emoji",
+    "raw": "{\"memo\":\"😀\"}",
+    "want": "{\"memo\":\"😀\"}"
+  },
+  {
+    "name": "controls",
+    "raw": "{\"memo\":\"a\\n\\t\\b\"}",
+    "want": "{\"memo\":\"a\\n\\t\\b\"}"
+  },
+  {
+    "name": "unicode-keys",
+    "raw": "{\"😀\":1,\"é\":2,\"a\":3,\"~\":4,\"\":5}",
+    "want": "{\"a\":3,\"~\":4,\"é\":2,\"😀\":1,\"\":5}"
+  },
+  {
+    "name": "nested",
+    "raw": "{\"z\":{\"b\":true,\"a\":null},\"m\":[10000.0,\"café\",{\"k\":1e4}]}",
+    "want": "{\"m\":[10000,\"café\",{\"k\":10000}],\"z\":{\"a\":null,\"b\":true}}"
+  }
+]
